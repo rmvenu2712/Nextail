@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Menu, Search, ShoppingCart, X } from "lucide-react";
 import { useCartStore, selectCartCount } from "@/store/cart-store";
 import { useUIStore } from "@/store/ui-store";
+import { useMounted } from "@/hooks/use-mounted";
 import { ThemeToggle } from "./theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +17,9 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const cartCount = useCartStore(selectCartCount);
+  const mounted = useMounted();
+  const persistedCount = useCartStore(selectCartCount);
+  const cartCount = mounted ? persistedCount : 0;
   const openSearch = useUIStore((state) => state.openSearch);
 
   return (
