@@ -17,8 +17,16 @@ export function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+      {products.map((product, index) => (
+        <div
+          key={product.id}
+          style={{
+            animation: "fade-in-up 0.3s ease-out backwards",
+            animationDelay: `${Math.min(index, 8) * 40}ms`,
+          }}
+        >
+          <ProductCard product={product} />
+        </div>
       ))}
     </div>
   );
