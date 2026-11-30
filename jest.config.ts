@@ -45,11 +45,13 @@ const nextJestConfig = createJestConfig(config);
 // with (rather than overrides) anything we add here. msw and its dependency
 // chain ship ESM-only, so they need to actually go through the SWC
 // transform — replace the resolved patterns outright instead of appending.
-export default async () => {
+async function resolveConfig() {
   const resolved = await nextJestConfig();
   resolved.transformIgnorePatterns = [
     "/node_modules/(?!(msw|@mswjs|@open-draft|@inquirer|@msw|until-async|outvariant|is-node-process|headers-polyfill|strict-event-emitter|type-fest|rettime|cookie|tough-cookie)/)",
     "^.+\\.module\\.(css|sass|scss)$",
   ];
   return resolved;
-};
+}
+
+export default resolveConfig;
