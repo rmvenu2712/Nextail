@@ -4,7 +4,7 @@ import { Hero } from "./hero";
 describe("Hero", () => {
   it("renders the headline and call-to-action links", () => {
     render(<Hero />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/shoppulse/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/nextail/i);
     expect(screen.getByRole("link", { name: /browse products/i })).toHaveAttribute(
       "href",
       "/products",

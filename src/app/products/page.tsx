@@ -7,7 +7,7 @@ import type { SortDirection, SortField } from "@/types";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Browse, search, and filter the full ShopPulse catalog.",
+  description: "Browse, search, and filter the full Nextail catalog.",
 };
 
 const PAGE_SIZE = 12;

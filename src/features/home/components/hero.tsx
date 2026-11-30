@@ -26,7 +26,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl"
         >
-          Shop smarter with <span className="text-primary">ShopPulse</span>
+          Shop smarter with <span className="text-primary">Nextail</span>
         </motion.h1>
 
         <motion.p

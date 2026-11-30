@@ -52,7 +52,7 @@ export const useCartStore = create<CartState>()(
 
       clearCart: () => set({ items: [] }),
     }),
-    { name: "shoppulse-cart" },
+    { name: "nextail-cart" },
   ),
 );
 

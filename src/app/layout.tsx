@@ -12,14 +12,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "ShopPulse — Modern E-Commerce Analytics",
-    template: "%s | ShopPulse",
+    default: "Nextail — Modern E-Commerce Analytics",
+    template: "%s | Nextail",
   },
   description:
-    "ShopPulse is a modern e-commerce storefront and analytics dashboard built with Next.js 15.",
+    "Nextail is a modern e-commerce storefront and analytics dashboard built with Next.js 15.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   openGraph: {
-    title: "ShopPulse",
+    title: "Nextail",
     description: "A modern e-commerce storefront and analytics dashboard.",
     type: "website",
   },

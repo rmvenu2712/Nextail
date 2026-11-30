@@ -11,7 +11,7 @@ import { TopProductsTable } from "@/features/dashboard/components/top-products-t
 
 export const metadata: Metadata = {
   title: "Dashboard",
-  description: "Revenue and sales analytics for ShopPulse.",
+  description: "Revenue and sales analytics for Nextail.",
 };
 
 // SSR: an admin analytics view should always reflect the latest order data,

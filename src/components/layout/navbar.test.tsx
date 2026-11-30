@@ -19,7 +19,7 @@ describe("Navbar", () => {
 
   it("links the logo to home and the cart icon to /cart", () => {
     render(<Navbar />);
-    expect(screen.getByRole("link", { name: /shop\s*pulse/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /next\s*ail/i })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: /cart/i })).toHaveAttribute("href", "/cart");
   });
 

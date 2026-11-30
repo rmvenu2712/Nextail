@@ -32,7 +32,7 @@ export function Navbar() {
           href="/"
           className="focus-visible:ring-ring rounded-md text-lg font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          Shop<span className="text-primary">Pulse</span>
+          Next<span className="text-primary">ail</span>
         </Link>
 
         <ul className="hidden items-center gap-6 md:flex">
