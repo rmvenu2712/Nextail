@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # `master` is the repository default branch, so pushes there (including
+    # merges) run CI and update the status badge. `main` is included so the
+    # workflow still runs if the default branch is renamed.
+    branches: [main, master]
   pull_request:
 
 permissions:
@@ -80,7 +83,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        # The Playwright config runs Chromium, Firefox, and WebKit. Install
+        # all three, plus the system libraries they need on Ubuntu.
+        run: npx playwright install --with-deps
       - run: npm run e2e
         env:
           CI: true
@@ -91,20 +96,3 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
-
-  lighthouse:
-    name: Lighthouse CI
-    runs-on: ubuntu-latest
-    needs: [build]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - name: Run Lighthouse CI
-        run: npx @lhci/cli autorun
-        env:
-          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}

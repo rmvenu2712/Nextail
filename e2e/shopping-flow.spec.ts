@@ -4,12 +4,15 @@ test("browse, search, add to cart, and complete checkout", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Nextail");
 
-  await page.getByRole("link", { name: "Products" }).click();
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Products", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/products/);
 
   // Search via the products page filter bar.
   await page.getByRole("searchbox", { name: /search products/i }).fill("phone");
-  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page).toHaveURL(/q=phone/);
 
   const firstProduct = page.getByRole("link").filter({ hasText: /phone/i }).first();
