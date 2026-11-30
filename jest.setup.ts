@@ -1,9 +1,7 @@
 import "@testing-library/jest-dom";
-import { server } from "@/mocks/server";
+import { toHaveNoViolations } from "jest-axe";
 
-beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+expect.extend(toHaveNoViolations);
 
 if (typeof window !== "undefined") {
   window.matchMedia =
