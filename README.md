@@ -112,7 +112,7 @@ In CI the Playwright web server builds the app and starts it. Locally, Playwrigh
 
 ## Continuous integration
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and on pushes to `main` and `master` (this repository's default branch is `master`). Node.js 20.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and on pushes to `main` and `master` (this repository's default branch is `master`). Node.js 22.
 
 | Job                    | What it runs                                                                      |
 | ---------------------- | --------------------------------------------------------------------------------- |
@@ -139,7 +139,7 @@ ESLint, jest-axe, and the Playwright keyboard specs cover part of that. They are
 
 ## Getting started
 
-Install Node.js 20 or newer, then:
+Install Node.js 22.12 or newer (MSW 3, used by the API tests, requires it), then:
 
 ```bash
 git clone https://github.com/rmvenu2712/Nextail.git

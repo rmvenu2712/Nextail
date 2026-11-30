@@ -16,7 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: "20"
+  # MSW 3 (the API tests) requires Node >= 22.12.
+  NODE_VERSION: "22"
 
 jobs:
   lint-and-typecheck:
