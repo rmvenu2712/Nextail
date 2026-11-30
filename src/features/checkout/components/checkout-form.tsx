@@ -29,7 +29,7 @@ const STEP_FIELDS: Record<number, Path<CheckoutFormValues>[]> = {
 
 const TOTAL_STEPS = 4;
 
-export function CheckoutForm() {
+export function CheckoutForm({ onOrderPlaced }: { onOrderPlaced?: () => void }) {
   const router = useRouter();
   const items = useCartStore((state) => state.items);
   const total = useCartStore(selectCartTotal);
@@ -71,8 +71,13 @@ export function CheckoutForm() {
     // tests and demos.
     await new Promise((resolve) => setTimeout(resolve, 1200));
     const orderId = `SP-${Math.floor(100000 + Math.random() * 900000)}`;
-    clearCart();
+    // Mark the order placed before clearing the cart. CheckoutPage treats an
+    // empty cart as "the shopper arrived with nothing" and sends them back to
+    // /cart — that guard must not run for a cart we just emptied on purpose,
+    // or it wins the race against the success-page navigation.
+    onOrderPlaced?.();
     router.push(`/checkout/success?order=${orderId}`);
+    clearCart();
   }
 
   return (
@@ -97,16 +102,23 @@ export function CheckoutForm() {
                 Back
               </Button>
 
-              {step < TOTAL_STEPS ? (
-                <Button type="button" onClick={handleNext}>
+              {/* Continue and Place order are separate buttons. Swapping one
+                  button from type="button" to type="submit" in the click
+                  handler lets the browser submit the form with that same
+                  click, which skips the review step. */}
+              <div>
+                <Button type="button" onClick={handleNext} hidden={step === TOTAL_STEPS}>
                   Continue
                 </Button>
-              ) : (
-                <Button type="submit" disabled={isSubmitting}>
+                <Button
+                  type="submit"
+                  hidden={step < TOTAL_STEPS}
+                  disabled={isSubmitting || step < TOTAL_STEPS}
+                >
                   {isSubmitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
                   Place order
                 </Button>
-              )}
+              </div>
             </div>
           </form>
         </CardContent>

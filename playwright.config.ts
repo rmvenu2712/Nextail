@@ -21,6 +21,8 @@ export default defineConfig({
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    // The production build pre-renders the catalog. DummyJSON rate limits can
+    // stretch that well past a cold local build, so give CI room to retry.
+    timeout: 300_000,
   },
 });

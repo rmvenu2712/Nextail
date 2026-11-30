@@ -13,6 +13,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatPrice } from "@/lib/utils";
 import type { DailyRevenuePoint } from "../lib/compute-metrics";
 
+// Axis ticks for this chart run into the millions. Compact notation
+// ("$3.5M") fits the axis; the tooltip still shows the full amount.
+const compactCurrency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
+
 export function SalesChart({ data }: { data: DailyRevenuePoint[] }) {
   return (
     <Card>
@@ -40,8 +49,8 @@ export function SalesChart({ data }: { data: DailyRevenuePoint[] }) {
                 tickLine={false}
                 axisLine={false}
                 tick={{ fill: "var(--color-muted-foreground)", fontSize: 12 }}
-                tickFormatter={(value: number) => formatPrice(value)}
-                width={70}
+                tickFormatter={(value: number) => compactCurrency.format(value)}
+                width={64}
               />
               <Tooltip
                 formatter={(value) => formatPrice(Number(value))}
